@@ -1,0 +1,26 @@
+app
+===
+
+.. py:module:: app
+
+.. autoapi-nested-parse::
+
+   Main application entry point.
+
+   This script imports and runs the Flask application from the core package.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   app.app
+
+
+Module Contents
+---------------
+
+.. py:data:: app
+

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>core.models &#8212; FKCommerce 1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+    <script src="../../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="core.schema" href="../schema/index.html" />
+    <link rel="prev" title="core.inventory_api.routes" href="../inventory_api/routes/index.html" />
+   
+  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-core.models">
+<span id="core-models"></span><h1>core.models<a class="headerlink" href="#module-core.models" title="Link to this heading">¶</a></h1>
+<p>Models for product inventory system.</p>
+<p>This module defines SQLAlchemy ORM models for managing product categories,
+products, and product lines in an e-commerce system. It includes:</p>
+<ul class="simple">
+<li><p><cite>Category</cite>: Represents a product category, which may be hierarchical.</p></li>
+<li><p><cite>Product</cite>: Represents a product with metadata and status information.</p></li>
+<li><p><cite>ProductLine</cite>: Represents a variant or SKU of a product with price, stock, and weight.</p></li>
+</ul>
+<p>Each model uses PostgreSQL-compatible types and default values to ensure
+robust data management.</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<dl class="simple">
+<dt>Category</dt><dd><p>Represents a product category with a name, slug, and optional parent category.</p>
+</dd>
+<dt>Product</dt><dd><p>Represents an individual product, including description, status, and category association.</p>
+</dd>
+<dt>ProductLine</dt><dd><p>Represents a variant of a product with pricing, SKU, stock quantity, and other attributes.</p>
+</dd>
+</dl>
+</section>
+<section id="id1">
+<h2>Classes<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.models.Category" title="core.models.Category"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Category</span></code></a></p></td>
+<td><p>Category model for organizing products into a hierarchy.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#core.models.Product" title="core.models.Product"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Product</span></code></a></p></td>
+<td><p>Product model representing an individual sellable item.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.models.ProductLine" title="core.models.ProductLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProductLine</span></code></a></p></td>
+<td><p>ProductLine model representing a specific variant or SKU of a product.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#core.models.ProductImage" title="core.models.ProductImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProductImage</span></code></a></p></td>
+<td><p>Represents an image related to a specific product line.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.models.SeasonalEvent" title="core.models.SeasonalEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SeasonalEvent</span></code></a></p></td>
+<td><p>Represents a marketing event or promotion within a date range.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#core.models.Attribute" title="core.models.Attribute"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Attribute</span></code></a></p></td>
+<td><p>Defines a product attribute, such as color or size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.models.AttributeValue" title="core.models.AttributeValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AttributeValue</span></code></a></p></td>
+<td><p>Represents a possible value for a specific attribute.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#core.models.ProductType" title="core.models.ProductType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProductType</span></code></a></p></td>
+<td><p>Categorizes products into types and supports nesting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.models.Product_ProductType" title="core.models.Product_ProductType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Product_ProductType</span></code></a></p></td>
+<td><p>Association table between products and product types (many-to-many).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#core.models.ProductLine_AttributeValue" title="core.models.ProductLine_AttributeValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProductLine_AttributeValue</span></code></a></p></td>
+<td><p>Association table between product lines and attribute values (many-to-many).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.Category">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">Category</span></span><a class="headerlink" href="#core.models.Category" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Category model for organizing products into a hierarchy.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+name (str): Category name (unique, required).
+slug (str): URL-friendly identifier (unique, required).
+is_active (bool): Status flag for whether the category is active.
+parent_id (int): Optional self-referential foreign key to support nested categories.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Category.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'category'</span></em><a class="headerlink" href="#core.models.Category.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Category.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.Category.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Category.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#core.models.Category.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Category.slug">
+<span class="sig-name descname"><span class="pre">slug</span></span><a class="headerlink" href="#core.models.Category.slug" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Category.is_active">
+<span class="sig-name descname"><span class="pre">is_active</span></span><a class="headerlink" href="#core.models.Category.is_active" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Category.parent_id">
+<span class="sig-name descname"><span class="pre">parent_id</span></span><a class="headerlink" href="#core.models.Category.parent_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.models.Category.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.models.Category.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.Product">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">Product</span></span><a class="headerlink" href="#core.models.Product" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Product model representing an individual sellable item.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+pid (UUID): Public-facing product ID.
+name (str): Product name (unique, required).
+slug (str): URL-friendly identifier (unique, required).
+description (str): Textual description of the product.
+is_digital (bool): Whether the product is digital (non-physical).
+created_at (datetime): Timestamp when the product was created.
+update_at (datetime): Timestamp when the product was last updated.
+is_active (bool): Flag to indicate if the product is active.
+stock_status (str): Stock status (e.g., “OUT_OF_STOCK”).
+category_id (int): Foreign key to Category.
+seasonal_event_id (int): Optional foreign key for seasonal promotions.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'product'</span></em><a class="headerlink" href="#core.models.Product.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.Product.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.pid">
+<span class="sig-name descname"><span class="pre">pid</span></span><a class="headerlink" href="#core.models.Product.pid" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#core.models.Product.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.slug">
+<span class="sig-name descname"><span class="pre">slug</span></span><a class="headerlink" href="#core.models.Product.slug" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#core.models.Product.description" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.is_digital">
+<span class="sig-name descname"><span class="pre">is_digital</span></span><a class="headerlink" href="#core.models.Product.is_digital" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.created_at">
+<span class="sig-name descname"><span class="pre">created_at</span></span><a class="headerlink" href="#core.models.Product.created_at" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.update_at">
+<span class="sig-name descname"><span class="pre">update_at</span></span><a class="headerlink" href="#core.models.Product.update_at" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.is_active">
+<span class="sig-name descname"><span class="pre">is_active</span></span><a class="headerlink" href="#core.models.Product.is_active" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.stock_status">
+<span class="sig-name descname"><span class="pre">stock_status</span></span><a class="headerlink" href="#core.models.Product.stock_status" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.category_id">
+<span class="sig-name descname"><span class="pre">category_id</span></span><a class="headerlink" href="#core.models.Product.category_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product.seasonal_event_id">
+<span class="sig-name descname"><span class="pre">seasonal_event_id</span></span><a class="headerlink" href="#core.models.Product.seasonal_event_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.models.Product.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.models.Product.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.ProductLine">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">ProductLine</span></span><a class="headerlink" href="#core.models.ProductLine" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>ProductLine model representing a specific variant or SKU of a product.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+price (Decimal): Price of the product line.
+sku (UUID): Unique stock keeping unit identifier.
+stock_qty (int): Quantity of items in stock.
+is_active (bool): Flag to indicate if the SKU is active.
+order (int): Display or sorting order.
+weight (float): Weight of the product in standard units.
+created_at (datetime): Timestamp when this line was created.
+product_id (int): Foreign key to associated Product.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'product_line'</span></em><a class="headerlink" href="#core.models.ProductLine.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.ProductLine.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.price">
+<span class="sig-name descname"><span class="pre">price</span></span><a class="headerlink" href="#core.models.ProductLine.price" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.sku">
+<span class="sig-name descname"><span class="pre">sku</span></span><a class="headerlink" href="#core.models.ProductLine.sku" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.stock_qty">
+<span class="sig-name descname"><span class="pre">stock_qty</span></span><a class="headerlink" href="#core.models.ProductLine.stock_qty" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.is_active">
+<span class="sig-name descname"><span class="pre">is_active</span></span><a class="headerlink" href="#core.models.ProductLine.is_active" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.order">
+<span class="sig-name descname"><span class="pre">order</span></span><a class="headerlink" href="#core.models.ProductLine.order" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.weight">
+<span class="sig-name descname"><span class="pre">weight</span></span><a class="headerlink" href="#core.models.ProductLine.weight" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.created_at">
+<span class="sig-name descname"><span class="pre">created_at</span></span><a class="headerlink" href="#core.models.ProductLine.created_at" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine.product_id">
+<span class="sig-name descname"><span class="pre">product_id</span></span><a class="headerlink" href="#core.models.ProductLine.product_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.models.ProductLine.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.models.ProductLine.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.ProductImage">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">ProductImage</span></span><a class="headerlink" href="#core.models.ProductImage" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Represents an image related to a specific product line.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+alternative_text (str): Description for accessibility and SEO.
+url (str): Link to the image resource.
+order (int): Determines display order.
+product_line_id (int): Foreign key to associated ProductLine.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductImage.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'product_image'</span></em><a class="headerlink" href="#core.models.ProductImage.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductImage.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.ProductImage.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductImage.alternative_text">
+<span class="sig-name descname"><span class="pre">alternative_text</span></span><a class="headerlink" href="#core.models.ProductImage.alternative_text" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductImage.url">
+<span class="sig-name descname"><span class="pre">url</span></span><a class="headerlink" href="#core.models.ProductImage.url" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductImage.order">
+<span class="sig-name descname"><span class="pre">order</span></span><a class="headerlink" href="#core.models.ProductImage.order" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductImage.product_line_id">
+<span class="sig-name descname"><span class="pre">product_line_id</span></span><a class="headerlink" href="#core.models.ProductImage.product_line_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.models.ProductImage.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.models.ProductImage.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.SeasonalEvent">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">SeasonalEvent</span></span><a class="headerlink" href="#core.models.SeasonalEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Represents a marketing event or promotion within a date range.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+start_date (datetime): Start of the promotional period.
+end_date (datetime): End of the promotional period.
+name (str): Unique name of the event.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.SeasonalEvent.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'seasonal_event'</span></em><a class="headerlink" href="#core.models.SeasonalEvent.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.SeasonalEvent.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.SeasonalEvent.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.SeasonalEvent.start_date">
+<span class="sig-name descname"><span class="pre">start_date</span></span><a class="headerlink" href="#core.models.SeasonalEvent.start_date" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.SeasonalEvent.end_date">
+<span class="sig-name descname"><span class="pre">end_date</span></span><a class="headerlink" href="#core.models.SeasonalEvent.end_date" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.SeasonalEvent.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#core.models.SeasonalEvent.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.models.SeasonalEvent.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.models.SeasonalEvent.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.Attribute">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">Attribute</span></span><a class="headerlink" href="#core.models.Attribute" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Defines a product attribute, such as color or size.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+name (str): Name of the attribute.
+description (str): Optional text description of the attribute.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Attribute.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'attribute'</span></em><a class="headerlink" href="#core.models.Attribute.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Attribute.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.Attribute.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Attribute.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#core.models.Attribute.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Attribute.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#core.models.Attribute.description" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.models.Attribute.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.models.Attribute.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.AttributeValue">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">AttributeValue</span></span><a class="headerlink" href="#core.models.AttributeValue" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Represents a possible value for a specific attribute.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+attribute_value (str): Value for the attribute.
+attribute_id (int): Foreign key linking to the Attribute.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.AttributeValue.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'attribute_value'</span></em><a class="headerlink" href="#core.models.AttributeValue.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.AttributeValue.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.AttributeValue.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.AttributeValue.attribute_value">
+<span class="sig-name descname"><span class="pre">attribute_value</span></span><a class="headerlink" href="#core.models.AttributeValue.attribute_value" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.AttributeValue.attribute_id">
+<span class="sig-name descname"><span class="pre">attribute_id</span></span><a class="headerlink" href="#core.models.AttributeValue.attribute_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.models.AttributeValue.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.models.AttributeValue.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.ProductType">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">ProductType</span></span><a class="headerlink" href="#core.models.ProductType" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Categorizes products into types and supports nesting.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+name (str): Name of the product type.
+parent_id (int): Foreign key for parent type (for nested types).</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductType.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'product_type'</span></em><a class="headerlink" href="#core.models.ProductType.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductType.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.ProductType.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductType.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#core.models.ProductType.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductType.parent_id">
+<span class="sig-name descname"><span class="pre">parent_id</span></span><a class="headerlink" href="#core.models.ProductType.parent_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="core.models.ProductType.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#core.models.ProductType.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.Product_ProductType">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">Product_ProductType</span></span><a class="headerlink" href="#core.models.Product_ProductType" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Association table between products and product types (many-to-many).</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+product_id (int): Foreign key to Product.
+product_type_id (int): Foreign key to ProductType.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product_ProductType.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'product_product_type'</span></em><a class="headerlink" href="#core.models.Product_ProductType.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product_ProductType.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.Product_ProductType.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product_ProductType.product_id">
+<span class="sig-name descname"><span class="pre">product_id</span></span><a class="headerlink" href="#core.models.Product_ProductType.product_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.Product_ProductType.product_type_id">
+<span class="sig-name descname"><span class="pre">product_type_id</span></span><a class="headerlink" href="#core.models.Product_ProductType.product_type_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="core.models.ProductLine_AttributeValue">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">core.models.</span></span><span class="sig-name descname"><span class="pre">ProductLine_AttributeValue</span></span><a class="headerlink" href="#core.models.ProductLine_AttributeValue" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">core.database.Model</span></code></p>
+<p>Association table between product lines and attribute values (many-to-many).</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><p>id (int): Primary key.
+attribute_value_id (int): Foreign key to AttributeValue.
+product_line_id (int): Foreign key to ProductLine.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine_AttributeValue.__tablename__">
+<span class="sig-name descname"><span class="pre">__tablename__</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'product_line_attribute_value'</span></em><a class="headerlink" href="#core.models.ProductLine_AttributeValue.__tablename__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine_AttributeValue.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#core.models.ProductLine_AttributeValue.id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine_AttributeValue.attribute_value_id">
+<span class="sig-name descname"><span class="pre">attribute_value_id</span></span><a class="headerlink" href="#core.models.ProductLine_AttributeValue.attribute_value_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="core.models.ProductLine_AttributeValue.product_line_id">
+<span class="sig-name descname"><span class="pre">product_line_id</span></span><a class="headerlink" href="#core.models.ProductLine_AttributeValue.product_line_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../../index.html">FKCommerce</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../app/index.html">app</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../test/index.html">test</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">core</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../config/index.html">config</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../../index.html">Documentation overview</a><ul>
+  <li><a href="../../index.html">API Reference</a><ul>
+  <li><a href="../index.html">core</a><ul>
+      <li>Previous: <a href="../inventory_api/routes/index.html" title="previous chapter">core.inventory_api.routes</a></li>
+      <li>Next: <a href="../schema/index.html" title="next chapter">core.schema</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Assefa Mekonen.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../../../_sources/autoapi/core/models/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,427 @@
+core.models
+===========
+
+.. py:module:: core.models
+
+.. autoapi-nested-parse::
+
+   Models for product inventory system.
+
+   This module defines SQLAlchemy ORM models for managing product categories,
+   products, and product lines in an e-commerce system. It includes:
+
+   - `Category`: Represents a product category, which may be hierarchical.
+   - `Product`: Represents a product with metadata and status information.
+   - `ProductLine`: Represents a variant or SKU of a product with price, stock, and weight.
+
+   Each model uses PostgreSQL-compatible types and default values to ensure
+   robust data management.
+
+   Classes
+   -------
+
+   Category
+       Represents a product category with a name, slug, and optional parent category.
+
+   Product
+       Represents an individual product, including description, status, and category association.
+
+   ProductLine
+       Represents a variant of a product with pricing, SKU, stock quantity, and other attributes.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   core.models.Category
+   core.models.Product
+   core.models.ProductLine
+   core.models.ProductImage
+   core.models.SeasonalEvent
+   core.models.Attribute
+   core.models.AttributeValue
+   core.models.ProductType
+   core.models.Product_ProductType
+   core.models.ProductLine_AttributeValue
+
+
+Module Contents
+---------------
+
+.. py:class:: Category
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Category model for organizing products into a hierarchy.
+
+   Attributes:
+       id (int): Primary key.
+       name (str): Category name (unique, required).
+       slug (str): URL-friendly identifier (unique, required).
+       is_active (bool): Status flag for whether the category is active.
+       parent_id (int): Optional self-referential foreign key to support nested categories.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'category'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: name
+
+
+   .. py:attribute:: slug
+
+
+   .. py:attribute:: is_active
+
+
+   .. py:attribute:: parent_id
+
+
+   .. py:method:: __repr__()
+
+
+.. py:class:: Product
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Product model representing an individual sellable item.
+
+   Attributes:
+       id (int): Primary key.
+       pid (UUID): Public-facing product ID.
+       name (str): Product name (unique, required).
+       slug (str): URL-friendly identifier (unique, required).
+       description (str): Textual description of the product.
+       is_digital (bool): Whether the product is digital (non-physical).
+       created_at (datetime): Timestamp when the product was created.
+       update_at (datetime): Timestamp when the product was last updated.
+       is_active (bool): Flag to indicate if the product is active.
+       stock_status (str): Stock status (e.g., "OUT_OF_STOCK").
+       category_id (int): Foreign key to Category.
+       seasonal_event_id (int): Optional foreign key for seasonal promotions.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'product'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: pid
+
+
+   .. py:attribute:: name
+
+
+   .. py:attribute:: slug
+
+
+   .. py:attribute:: description
+
+
+   .. py:attribute:: is_digital
+
+
+   .. py:attribute:: created_at
+
+
+   .. py:attribute:: update_at
+
+
+   .. py:attribute:: is_active
+
+
+   .. py:attribute:: stock_status
+
+
+   .. py:attribute:: category_id
+
+
+   .. py:attribute:: seasonal_event_id
+
+
+   .. py:method:: __repr__()
+
+
+.. py:class:: ProductLine
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   ProductLine model representing a specific variant or SKU of a product.
+
+   Attributes:
+       id (int): Primary key.
+       price (Decimal): Price of the product line.
+       sku (UUID): Unique stock keeping unit identifier.
+       stock_qty (int): Quantity of items in stock.
+       is_active (bool): Flag to indicate if the SKU is active.
+       order (int): Display or sorting order.
+       weight (float): Weight of the product in standard units.
+       created_at (datetime): Timestamp when this line was created.
+       product_id (int): Foreign key to associated Product.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'product_line'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: price
+
+
+   .. py:attribute:: sku
+
+
+   .. py:attribute:: stock_qty
+
+
+   .. py:attribute:: is_active
+
+
+   .. py:attribute:: order
+
+
+   .. py:attribute:: weight
+
+
+   .. py:attribute:: created_at
+
+
+   .. py:attribute:: product_id
+
+
+   .. py:method:: __repr__()
+
+
+.. py:class:: ProductImage
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Represents an image related to a specific product line.
+
+   Attributes:
+       id (int): Primary key.
+       alternative_text (str): Description for accessibility and SEO.
+       url (str): Link to the image resource.
+       order (int): Determines display order.
+       product_line_id (int): Foreign key to associated ProductLine.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'product_image'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: alternative_text
+
+
+   .. py:attribute:: url
+
+
+   .. py:attribute:: order
+
+
+   .. py:attribute:: product_line_id
+
+
+   .. py:method:: __repr__()
+
+
+.. py:class:: SeasonalEvent
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Represents a marketing event or promotion within a date range.
+
+   Attributes:
+       id (int): Primary key.
+       start_date (datetime): Start of the promotional period.
+       end_date (datetime): End of the promotional period.
+       name (str): Unique name of the event.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'seasonal_event'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: start_date
+
+
+   .. py:attribute:: end_date
+
+
+   .. py:attribute:: name
+
+
+   .. py:method:: __repr__()
+
+
+.. py:class:: Attribute
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Defines a product attribute, such as color or size.
+
+   Attributes:
+       id (int): Primary key.
+       name (str): Name of the attribute.
+       description (str): Optional text description of the attribute.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'attribute'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: name
+
+
+   .. py:attribute:: description
+
+
+   .. py:method:: __repr__()
+
+
+.. py:class:: AttributeValue
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Represents a possible value for a specific attribute.
+
+   Attributes:
+       id (int): Primary key.
+       attribute_value (str): Value for the attribute.
+       attribute_id (int): Foreign key linking to the Attribute.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'attribute_value'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: attribute_value
+
+
+   .. py:attribute:: attribute_id
+
+
+   .. py:method:: __repr__()
+
+
+.. py:class:: ProductType
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Categorizes products into types and supports nesting.
+
+   Attributes:
+       id (int): Primary key.
+       name (str): Name of the product type.
+       parent_id (int): Foreign key for parent type (for nested types).
+
+
+   .. py:attribute:: __tablename__
+      :value: 'product_type'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: name
+
+
+   .. py:attribute:: parent_id
+
+
+   .. py:method:: __repr__()
+
+
+.. py:class:: Product_ProductType
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Association table between products and product types (many-to-many).
+
+   Attributes:
+       id (int): Primary key.
+       product_id (int): Foreign key to Product.
+       product_type_id (int): Foreign key to ProductType.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'product_product_type'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: product_id
+
+
+   .. py:attribute:: product_type_id
+
+
+.. py:class:: ProductLine_AttributeValue
+
+   Bases: :py:obj:`core.database.Model`
+
+
+   Association table between product lines and attribute values (many-to-many).
+
+   Attributes:
+       id (int): Primary key.
+       attribute_value_id (int): Foreign key to AttributeValue.
+       product_line_id (int): Foreign key to ProductLine.
+
+
+   .. py:attribute:: __tablename__
+      :value: 'product_line_attribute_value'
+
+
+
+   .. py:attribute:: id
+
+
+   .. py:attribute:: attribute_value_id
+
+
+   .. py:attribute:: product_line_id
+
+

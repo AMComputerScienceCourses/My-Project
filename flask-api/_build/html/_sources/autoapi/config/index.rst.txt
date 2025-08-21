@@ -1,0 +1,125 @@
+config
+======
+
+.. py:module:: config
+
+.. autoapi-nested-parse::
+
+   Application configuration module.
+
+   Defines settings for different environments: development and production.
+   Loads sensitive and environment-specific values from environment variables.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   config.BASEDIR
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   config.Config
+   config.DevelopmenConfig
+   config.ProductionConfig
+
+
+Module Contents
+---------------
+
+.. py:data:: BASEDIR
+   :value: b'.'
+
+
+.. py:class:: Config
+
+   Base configuration class.
+
+   Attributes:
+       SECRET_KEY (str): Secret key for session management.
+       FLASK_ENV (str): Flask environment ('development' or 'production').
+       DEBUG (bool): Flag to enable/disable debug mode.
+
+
+   .. py:attribute:: SECRET_KEY
+
+
+   .. py:attribute:: FLASK_ENV
+
+
+   .. py:attribute:: DEBUG
+
+
+.. py:class:: DevelopmenConfig
+
+   Bases: :py:obj:`Config`
+
+
+   Development configuration class.
+
+   Overrides base config with development-specific settings.
+   Sets up PostgreSQL database connection and API documentation info.
+
+   Attributes:
+       SQLALCHEMY_DATABASE_URI (str): Database URI for development DB.
+       APIFAIRY_TITLE (str): API documentation title.
+       APIFAIRY_UI (str): API documentation UI (e.g., swagger_ui).
+       APIFAIRY_VERSION (str): API version number.
+
+
+   .. py:attribute:: DEBUG
+      :value: True
+
+
+
+   .. py:attribute:: url_object
+
+
+   .. py:attribute:: SQLALCHEMY_DATABASE_URI
+
+
+   .. py:attribute:: APIFAIRY_TITLE
+      :value: 'FKCOMMERCE Project'
+
+
+
+   .. py:attribute:: APIFAIRY_UI
+      :value: 'swagger_ui'
+
+
+
+   .. py:attribute:: APIFAIRY_VERSION
+      :value: '1.0'
+
+
+
+.. py:class:: ProductionConfig
+
+   Bases: :py:obj:`Config`
+
+
+   Production configuration class.
+
+   Overrides base config with production-specific settings.
+
+   Attributes:
+       FLASK_ENV (str): Set explicitly to 'production'.
+       DEBUG (bool): Set to False for safety.
+
+
+   .. py:attribute:: FLASK_ENV
+      :value: 'production'
+
+
+
+   .. py:attribute:: DEBUG
+      :value: False
+
+
+

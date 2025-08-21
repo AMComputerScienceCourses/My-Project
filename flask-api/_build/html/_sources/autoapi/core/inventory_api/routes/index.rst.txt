@@ -1,0 +1,38 @@
+core.inventory_api.routes
+=========================
+
+.. py:module:: core.inventory_api.routes
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   core.inventory_api.routes.category_schema
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   core.inventory_api.routes.category
+
+
+Module Contents
+---------------
+
+.. py:data:: category_schema
+
+.. py:function:: category()
+
+   Handle GET and POST requests for categories.
+
+   GET: Retrieve a list of all categories.
+   POST: (To be implemented) Create a new category.
+
+   Returns:
+       List of Category objects serialized using CategorySchema.
+
+

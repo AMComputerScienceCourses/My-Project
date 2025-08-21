@@ -1,0 +1,34 @@
+core.inventory_api
+==================
+
+.. py:module:: core.inventory_api
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/core/inventory_api/routes/index
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   core.inventory_api.inventory_category_api_blueprint
+
+
+Package Contents
+----------------
+
+.. py:data:: inventory_category_api_blueprint
+
+   Blueprint for inventory category API endpoints.
+
+   This blueprint organizes all routes related to inventory category management,
+   such as creating, updating, and retrieving category data, under a common URL prefix.
+
+

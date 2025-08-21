@@ -1,0 +1,58 @@
+test
+====
+
+.. py:module:: test
+
+.. autoapi-nested-parse::
+
+   Unit tests for the Flask application.
+
+   This test module verifies that the Flask application is correctly created
+   and the SQLAlchemy database engine is properly configured.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   test.TestAppCreation
+
+
+Module Contents
+---------------
+
+.. py:class:: TestAppCreation(methodName='runTest')
+
+   Bases: :py:obj:`unittest.TestCase`
+
+
+   Test case for verifying Flask application creation and DB configuration.
+
+
+   .. py:method:: setUp()
+
+      Set up the test environment.
+
+      Creates an app instance using the development configuration
+      and pushes the app context.
+
+
+
+   .. py:method:: test_database_connection()
+
+      Test database engine initialization.
+
+      Ensures that the SQLAlchemy engine is not None after app creation.
+
+
+
+   .. py:method:: tearDown()
+
+      Tear down the test environment.
+
+      Pops the app context after the test.
+
+
+

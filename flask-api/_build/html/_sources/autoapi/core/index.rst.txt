@@ -1,0 +1,85 @@
+core
+====
+
+.. py:module:: core
+
+.. autoapi-nested-parse::
+
+   Core application factory and extension initialization.
+
+   This module defines the Flask application factory function `createapp`,
+   initializes all Flask extensions, and registers API blueprints.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/core/inventory_api/index
+   /autoapi/core/models/index
+   /autoapi/core/schema/index
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   core.database
+   core.db_migration
+   core.ma
+   core.apifairy
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   core.createapp
+   core.initialize_extensions
+   core.register_blueprint
+
+
+Package Contents
+----------------
+
+.. py:data:: database
+
+.. py:data:: db_migration
+
+.. py:data:: ma
+
+.. py:data:: apifairy
+
+.. py:function:: createapp(config_type=os.getenv('CONFIG_TYPE'))
+
+   Flask application factory.
+
+   Args:
+       config_type (str, optional): Configuration class path as a string.
+           Defaults to value from CONFIG_TYPE environment variable.
+
+   Returns:
+       Flask: Configured Flask application instance.
+
+
+.. py:function:: initialize_extensions(app)
+
+   Initialize Flask extensions with the app instance.
+
+   Args:
+       app (Flask): The Flask application instance.
+
+
+.. py:function:: register_blueprint(app)
+
+   Register API blueprints on the Flask app.
+
+   Args:
+       app (Flask): The Flask application instance.
+
+

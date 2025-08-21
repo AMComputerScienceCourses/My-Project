@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>core &#8212; FKCommerce 1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="core.inventory_api" href="inventory_api/index.html" />
+    <link rel="prev" title="test" href="../test/index.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-core">
+<span id="core"></span><h1>core<a class="headerlink" href="#module-core" title="Link to this heading">¶</a></h1>
+<p>Core application factory and extension initialization.</p>
+<p>This module defines the Flask application factory function <cite>createapp</cite>,
+initializes all Flask extensions, and registers API blueprints.</p>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="inventory_api/index.html">core.inventory_api</a></li>
+<li class="toctree-l1"><a class="reference internal" href="models/index.html">core.models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="schema/index.html">core.schema</a></li>
+</ul>
+</div>
+</section>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.database" title="core.database"><code class="xref py py-obj docutils literal notranslate"><span class="pre">database</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#core.db_migration" title="core.db_migration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">db_migration</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.ma" title="core.ma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ma</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#core.apifairy" title="core.apifairy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">apifairy</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.createapp" title="core.createapp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createapp</span></code></a>([config_type])</p></td>
+<td><p>Flask application factory.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#core.initialize_extensions" title="core.initialize_extensions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initialize_extensions</span></code></a>(app)</p></td>
+<td><p>Initialize Flask extensions with the app instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#core.register_blueprint" title="core.register_blueprint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">register_blueprint</span></code></a>(app)</p></td>
+<td><p>Register API blueprints on the Flask app.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="package-contents">
+<h2>Package Contents<a class="headerlink" href="#package-contents" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="core.database">
+<span class="sig-prename descclassname"><span class="pre">core.</span></span><span class="sig-name descname"><span class="pre">database</span></span><a class="headerlink" href="#core.database" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="core.db_migration">
+<span class="sig-prename descclassname"><span class="pre">core.</span></span><span class="sig-name descname"><span class="pre">db_migration</span></span><a class="headerlink" href="#core.db_migration" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="core.ma">
+<span class="sig-prename descclassname"><span class="pre">core.</span></span><span class="sig-name descname"><span class="pre">ma</span></span><a class="headerlink" href="#core.ma" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="core.apifairy">
+<span class="sig-prename descclassname"><span class="pre">core.</span></span><span class="sig-name descname"><span class="pre">apifairy</span></span><a class="headerlink" href="#core.apifairy" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.createapp">
+<span class="sig-prename descclassname"><span class="pre">core.</span></span><span class="sig-name descname"><span class="pre">createapp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">os.getenv('CONFIG_TYPE')</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.createapp" title="Link to this definition">¶</a></dt>
+<dd><p>Flask application factory.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>config_type (str, optional): Configuration class path as a string.</dt><dd><p>Defaults to value from CONFIG_TYPE environment variable.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns:</dt><dd><p>Flask: Configured Flask application instance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.initialize_extensions">
+<span class="sig-prename descclassname"><span class="pre">core.</span></span><span class="sig-name descname"><span class="pre">initialize_extensions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.initialize_extensions" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize Flask extensions with the app instance.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>app (Flask): The Flask application instance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="core.register_blueprint">
+<span class="sig-prename descclassname"><span class="pre">core.</span></span><span class="sig-name descname"><span class="pre">register_blueprint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#core.register_blueprint" title="Link to this definition">¶</a></dt>
+<dd><p>Register API blueprints on the Flask app.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>app (Flask): The Flask application instance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">FKCommerce</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../app/index.html">app</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../test/index.html">test</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">core</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/index.html">config</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">API Reference</a><ul>
+      <li>Previous: <a href="../test/index.html" title="previous chapter">test</a></li>
+      <li>Next: <a href="inventory_api/index.html" title="next chapter">core.inventory_api</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Assefa Mekonen.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../../_sources/autoapi/core/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
